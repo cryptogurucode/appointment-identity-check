@@ -5,372 +5,382 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Appointment Identity Check</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 20px;
-  background: #f1f4f8;
-  font-family: Arial, sans-serif;
-  color: #202b3c;
-}
-
-.container {
-  max-width: 480px;
-  margin: 25px auto;
-  padding: 25px;
-  background: white;
-  border-radius: 14px;
-  box-shadow: 0 5px 25px rgba(0,0,0,.08);
-}
-
-h2 { text-align: center; margin-top: 0; }
-
-.notice {
-  background: #eef5ff;
-  padding: 13px;
-  border-radius: 8px;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-label { display: block; margin: 15px 0 7px; }
-
-input[type="text"] {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #ccd3dd;
-  border-radius: 7px;
-  font-size: 16px;
-}
-
-video {
-  width: 100%;
-  background: #111;
-  border-radius: 9px;
-  margin-top: 15px;
-}
-
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  border: 0;
-  border-radius: 8px;
-  background: #155eef;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:disabled { opacity: .5; cursor: not-allowed; }
-
-.secondary { background: #344054; }
-.submit { background: #07834e; }
-
-.consent {
-  display: flex;
-  gap: 9px;
-  align-items: flex-start;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-#status {
-  margin-top: 15px;
-  text-align: center;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.small {
-  color: #667085;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 18px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:#182230;font-family:Arial,sans-serif}
+.container{max-width:720px;margin:35px auto;padding:25px;background:white;border-radius:14px;box-shadow:0 5px 25px #00000012}
+h1{text-align:center;color:#163b65;font-size:25px}
+.intro{text-align:center;color:#64748b;line-height:1.6}
+.notice{background:#eef5ff;padding:13px;border-radius:8px;font-size:13px;line-height:1.6;margin:20px 0}
+h2{font-size:18px;color:#163b65;margin-top:28px;border-bottom:1px solid #e5e7eb;padding-bottom:9px}
+label{display:block;font-weight:600;font-size:13px;margin:14px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;background:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{border:0;border-radius:8px;padding:13px 18px;background:#164b82;color:white;font-weight:bold;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#475569}
+.record{margin-top:12px}
+#preview{width:100%;max-height:300px;background:#111;border-radius:8px;margin-top:12px;display:none}
+#photoPreview{max-width:150px;max-height:180px;display:none;margin-top:10px;border-radius:8px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:22px 0;font-size:13px;line-height:1.5}
+.consent input{width:auto;margin-top:3px}
+#status{margin-top:18px;padding:12px;border-radius:8px;display:none;line-height:1.5;font-size:14px}
+.small{font-size:12px;color:#64748b;line-height:1.5}
+.full{width:100%;margin-top:15px}
+@media(max-width:550px){.container{margin:10px;padding:18px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 <div class="container">
-
-<h2>Appointment Identity Check</h2>
+<h1>Appointment Identity Check</h1>
+<p class="intro">Secure applicant information and identity verification submission.</p>
 
 <div class="notice">
-  This is an independent appointment assistance service.
-  It is not an embassy, VFS Global or government agency.
-
-  <br><br>
-  Your video is collected only for the stated appointment
-  identity-check purpose. You can review your recording
-  before submitting it. The intended storage is the service
-  owner's Google Drive. Contact:
-  mathewadeba0@gmail.com
+<strong>Important:</strong> This is an independent appointment assistance service. It is not an embassy, government office, TLScontact, VFS Global or BLS International.
 </div>
 
-<label for="accessCode">Customer access code</label>
-<input
-  id="accessCode"
-  type="text"
-  placeholder="Enter the code provided to you"
-  autocomplete="off"
->
+<form id="applicantForm">
+<label>Unique Access Code *</label>
+<input id="accessCode" required autocomplete="off" placeholder="Enter your access code">
 
-<label class="consent">
-  <input type="checkbox" id="consent">
-  <span>
-    I understand the purpose of this recording and consent
-    to submitting my video for the stated appointment purpose.
-  </span>
+<h2>Personal Information</h2>
+<div class="grid">
+<div>
+<label>First Name *</label>
+<input id="firstName" required>
+</div>
+<div>
+<label>Last Name *</label>
+<input id="lastName" required>
+</div>
+<div>
+<label>Date of Birth *</label>
+<input id="dateOfBirth" type="date" required>
+</div>
+<div>
+<label>Nationality *</label>
+<input id="nationality" required>
+</div>
+<div>
+<label>Gender *</label>
+<select id="gender" required>
+<option value="">Select gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+</div>
+<div>
+<label>Phone Dial Code *</label>
+<input id="dialCode" required placeholder="+234">
+</div>
+</div>
+
+<label>Phone Number *</label>
+<input id="phoneNumber" type="tel" required>
+
+<h2>Passport Information</h2>
+<label>Passport Number *</label>
+<input id="passportNumber" required>
+
+<div class="grid">
+<div>
+<label>Passport Expiry Date *</label>
+<input id="passportExpiry" type="date" required>
+</div>
+<div>
+<label>Appointment Date</label>
+<input id="appointmentDate" type="date">
+</div>
+</div>
+
+<label>Submission Deadline</label>
+<input id="deadline" type="date">
+
+<h2>Passport Photograph</h2>
+<p class="small">Upload a clear, recent passport photograph. Maximum file size: 5 MB.</p>
+<input id="passportPhoto" type="file" accept="image/jpeg,image/png,image/webp" required>
+<img id="photoPreview" alt="Passport photograph preview">
+
+<h2>Selfie Video Verification</h2>
+<p class="small">Allow camera access and record a 15-second video. Look directly at the camera and ensure your face is clearly visible.</p>
+<video id="preview" autoplay muted playsinline></video>
+<div class="grid record">
+<button type="button" id="cameraButton" class="secondary">Open Camera</button>
+<button type="button" id="recordButton" disabled>Start 15-Second Recording</button>
+</div>
+<p id="recordStatus" class="small">Camera not started.</p>
+
+<div class="consent">
+<input type="checkbox" id="consent" required>
+<label for="consent" style="margin:0;font-weight:normal">
+I confirm that the information and documents provided are mine and accurate. I consent to their collection and secure processing for the stated appointment identity-check purpose. I understand that I may contact the service operator to ask about retention or deletion.
 </label>
-
-<video id="camera" autoplay muted playsinline></video>
-<video id="preview" controls playsinline hidden></video>
-
-<button id="startBtn" onclick="startCamera()">Start Camera</button>
-<button id="recordBtn" onclick="startRecording()" disabled>
-  Start 15-Second Recording
-</button>
-<button id="stopBtn" class="secondary" onclick="stopRecording()" disabled>
-  Stop Recording
-</button>
-<button id="submitBtn" class="submit" onclick="submitVideo()" disabled>
-  Submit Video
-</button>
-
-<div id="status">Enter your access code and allow camera access to begin.</div>
-
-<p class="small">
-  Maximum video size: 20 MB. Do not submit another person's
-  recording without their consent.
-</p>
-
-<iframe name="uploadFrame" id="uploadFrame" hidden></iframe>
-
 </div>
+
+<button type="submit" id="submitButton" class="full">Submit Application</button>
+<div id="status" role="status"></div>
+</form>
+
+<p class="small" style="text-align:center;margin-top:25px">
+Your documents should only be accessible to authorised service personnel. Do not submit information unless you understand and agree to the stated purpose.
+</p>
+</div>
+
+<iframe name="uploadFrame" id="uploadFrame" style="display:none"></iframe>
+<form id="uploadForm" method="POST"
+action="https://script.google.com/macros/s/AKfycbwFmAiUZ6VPrHFPhKouqTJls93JxA8Zp3ZmCbavc632M037_WrIb1J3aGU-WSUQc9ldLQ/exec"
+target="uploadFrame" style="display:none">
+</form>
 
 <script>
-const WEB_APP_URL =
-"https://script.google.com/macros/s/AKfycbwFmAiUZ6VPrHFPhKouqTJls93JxA8Zp3ZmCbavc632M037_WrIb1J3aGU-WSUQc9ldLQ/exec";
+const WEB_ORIGIN = "https://cryptogurucode.github.io";
+const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 
-const camera = document.getElementById("camera");
-const preview = document.getElementById("preview");
+const video = document.getElementById("preview");
+const cameraButton = document.getElementById("cameraButton");
+const recordButton = document.getElementById("recordButton");
+const recordStatus = document.getElementById("recordStatus");
 const statusBox = document.getElementById("status");
-const startBtn = document.getElementById("startBtn");
-const recordBtn = document.getElementById("recordBtn");
-const stopBtn = document.getElementById("stopBtn");
-const submitBtn = document.getElementById("submitBtn");
+const submitButton = document.getElementById("submitButton");
+const photoInput = document.getElementById("passportPhoto");
 
 let stream = null;
 let recorder = null;
 let recordedBlob = null;
-let timer = null;
+let recordingTimer = null;
 let secondsLeft = 15;
-let currentRequestId = null;
-let uploadTimeout = null;
+let pendingRequestId = null;
 
-function showStatus(message) {
+function showStatus(message, success=false) {
+  statusBox.style.display = "block";
+  statusBox.style.background = success ? "#e8f7ed" : "#fff3e8";
+  statusBox.style.color = success ? "#166534" : "#9a3412";
   statusBox.textContent = message;
 }
 
-async function startCamera() {
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "user" },
-      audio: true
-    });
-
-    camera.srcObject = stream;
-    startBtn.disabled = true;
-    recordBtn.disabled = false;
-    showStatus("Camera ready. You can now record your video.");
-  } catch (error) {
-    showStatus("Camera access failed. Please allow camera and microphone access.");
-  }
+function readAsBase64(file) {
+  return new Promise((resolve,reject)=>{
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1]);
+    reader.onerror = () => reject(new Error("Could not read the selected file."));
+    reader.readAsDataURL(file);
+  });
 }
 
-function startRecording() {
-  recordedBlob = null;
-  preview.hidden = true;
-  camera.hidden = false;
+photoInput.addEventListener("change",()=>{
+  const file = photoInput.files[0];
+  const image = document.getElementById("photoPreview");
+  if (!file) return;
+  if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+    alert("Please upload a JPG, PNG or WEBP image.");
+    photoInput.value="";
+    image.style.display="none";
+    return;
+  }
+  if(file.size > MAX_PHOTO_BYTES) {
+    alert("Passport photograph must not exceed 5 MB.");
+    photoInput.value="";
+    image.style.display="none";
+    return;
+  }
+  image.src=URL.createObjectURL(file);
+  image.style.display="block";
+});
 
-  const options = {};
-  if (MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")) {
-    options.mimeType = "video/webm;codecs=vp8,opus";
-  } else if (MediaRecorder.isTypeSupported("video/webm")) {
-    options.mimeType = "video/webm";
+cameraButton.addEventListener("click",async()=>{
+  try {
+    if(stream) stream.getTracks().forEach(track=>track.stop());
+    stream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},
+      audio:false
+    });
+    video.srcObject=stream;
+    video.style.display="block";
+    recordButton.disabled=false;
+    recordStatus.textContent="Camera ready. You can now record.";
+  } catch(error) {
+    showStatus("Camera access failed. Please allow camera permission and try again.");
+  }
+});
+
+recordButton.addEventListener("click",()=>{
+  if(!stream) return;
+
+  if(!window.MediaRecorder) {
+    showStatus("Your browser does not support video recording. Please use an updated Chrome browser.");
+    return;
   }
 
-  const chunks = [];
-  recorder = new MediaRecorder(stream, options);
+  recordedBlob=null;
+  secondsLeft=15;
 
-  recorder.ondataavailable = event => {
-    if (event.data && event.data.size > 0) chunks.push(event.data);
+  const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp8")
+    ? "video/webm;codecs=vp8"
+    : "video/webm";
+
+  try {
+    recorder=new MediaRecorder(stream,{mimeType});
+  } catch(error) {
+    showStatus("Unable to start recording on this device.");
+    return;
+  }
+
+  const chunks=[];
+  recorder.ondataavailable=(event)=>{
+    if(event.data && event.data.size>0) chunks.push(event.data);
   };
 
-  recorder.onstop = () => {
-    recordedBlob = new Blob(chunks, {
-      type: recorder.mimeType || "video/webm"
-    });
-
-    camera.hidden = true;
-    preview.src = URL.createObjectURL(recordedBlob);
-    preview.hidden = false;
-
-    if (recordedBlob.size > 20 * 1024 * 1024) {
-      showStatus("Your video is larger than 20 MB. Please record again.");
-      submitBtn.disabled = true;
-    } else {
-      showStatus("Recording complete. Review your video before submitting.");
-      submitBtn.disabled = false;
+  recorder.onstop=()=>{
+    recordedBlob=new Blob(chunks,{type:recorder.mimeType || "video/webm"});
+    video.srcObject=null;
+    video.src=URL.createObjectURL(recordedBlob);
+    video.controls=true;
+    if(stream) {
+      stream.getTracks().forEach(track=>track.stop());
+      stream=null;
+    }
+    cameraButton.disabled=false;
+    recordButton.disabled=false;
+    recordButton.textContent="Record Again";
+    recordStatus.textContent="Recording complete. Video size: "+(recordedBlob.size/1024/1024).toFixed(2)+" MB";
+    if(recordedBlob.size>MAX_VIDEO_BYTES) {
+      showStatus("Your video exceeds 20 MB. Please record again in a lower-resolution environment.");
+      recordedBlob=null;
     }
   };
 
   recorder.start();
-  secondsLeft = 15;
-  recordBtn.disabled = true;
-  stopBtn.disabled = false;
-  submitBtn.disabled = true;
+  cameraButton.disabled=true;
+  recordButton.disabled=true;
+  recordButton.textContent="Recording...";
+  recordStatus.textContent="Recording: 15 seconds remaining";
 
-  showStatus("Recording... 15 seconds remaining.");
-
-  timer = setInterval(() => {
+  recordingTimer=setInterval(()=>{
     secondsLeft--;
-    showStatus("Recording... " + secondsLeft + " seconds remaining.");
+    recordStatus.textContent="Recording: "+secondsLeft+" seconds remaining";
+    if(secondsLeft<=0) {
+      clearInterval(recordingTimer);
+      if(recorder && recorder.state==="recording") recorder.stop();
+    }
+  },1000);
+});
 
-    if (secondsLeft <= 0) stopRecording();
-  }, 1000);
+function addHiddenField(form,name,value) {
+  const input=document.createElement("input");
+  input.type="hidden";
+  input.name=name;
+  input.value=value;
+  form.appendChild(input);
 }
 
-function stopRecording() {
-  clearInterval(timer);
+document.getElementById("applicantForm").addEventListener("submit",async(event)=>{
+  event.preventDefault();
 
-  if (recorder && recorder.state !== "inactive") {
-    recorder.stop();
-  }
-
-  stopBtn.disabled = true;
-  recordBtn.disabled = false;
-}
-
-function submitVideo() {
-  const accessCode = document.getElementById("accessCode").value.trim();
-  const consent = document.getElementById("consent").checked;
-
-  if (!accessCode) {
-    showStatus("Please enter your customer access code.");
+  if(!document.getElementById("consent").checked) {
+    showStatus("Please confirm consent before submitting.");
     return;
   }
 
-  if (!consent) {
-    showStatus("Please confirm your consent before submitting.");
+  if(!recordedBlob) {
+    showStatus("Please record your 15-second selfie video first.");
     return;
   }
 
-  if (!recordedBlob) {
-    showStatus("Please record a video first.");
+  const photo=photoInput.files[0];
+  if(!photo) {
+    showStatus("Please upload your passport photograph.");
     return;
   }
 
-  if (recordedBlob.size > 20 * 1024 * 1024) {
-    showStatus("Video exceeds the 20 MB limit.");
+  if(recordedBlob.size>MAX_VIDEO_BYTES || photo.size>MAX_PHOTO_BYTES) {
+    showStatus("Your video or photograph exceeds the permitted file size.");
     return;
   }
 
-  submitBtn.disabled = true;
-  recordBtn.disabled = true;
-  showStatus("Preparing your video for secure submission...");
+  submitButton.disabled=true;
+  showStatus("Preparing your application. Please wait and do not close this page.");
 
-  const reader = new FileReader();
+  try {
+    const [videoBase64,photoBase64]=await Promise.all([
+      readAsBase64(recordedBlob),
+      readAsBase64(photo)
+    ]);
 
-  reader.onload = () => {
-    const base64 = String(reader.result).split(",")[1];
+    const uploadForm=document.getElementById("uploadForm");
+    uploadForm.innerHTML="";
 
-    const requestId =
-      Date.now().toString() + Math.random().toString(16).slice(2);
+    const requestId=Date.now().toString()+"_"+Math.random().toString(36).slice(2);
 
-    currentRequestId = requestId;
-
-    const form = document.createElement("form");
-    form.method = "POST";
-    form.action = WEB_APP_URL;
-    form.target = "uploadFrame";
-    form.style.display = "none";
-
-    const fields = {
-      accessCode: accessCode,
-      consent: "true",
-      mimeType: recordedBlob.type || "video/webm",
-      video: base64,
-      requestId: requestId
+    const fields={
+      accessCode:document.getElementById("accessCode").value.trim(),
+      consent:"true",
+      requestId:requestId,
+      mimeType:recordedBlob.type || "video/webm",
+      video:videoBase64,
+      passportPhoto:photoBase64,
+      passportPhotoType:photo.type,
+      firstName:document.getElementById("firstName").value.trim(),
+      lastName:document.getElementById("lastName").value.trim(),
+      dateOfBirth:document.getElementById("dateOfBirth").value,
+      passportNumber:document.getElementById("passportNumber").value.trim(),
+      passportExpiry:document.getElementById("passportExpiry").value,
+      nationality:document.getElementById("nationality").value.trim(),
+      gender:document.getElementById("gender").value,
+      dialCode:document.getElementById("dialCode").value.trim(),
+      phoneNumber:document.getElementById("phoneNumber").value.trim(),
+      appointmentDate:document.getElementById("appointmentDate").value,
+      deadline:document.getElementById("deadline").value
     };
 
-    Object.entries(fields).forEach(([name, value]) => {
-      const input = document.createElement("input");
-      input.type = "hidden";
-      input.name = name;
-      input.value = value;
-      form.appendChild(input);
+    Object.entries(fields).forEach(([name,value])=>{
+      addHiddenField(uploadForm,name,value);
     });
 
-    document.body.appendChild(form);
+    pendingRequestId=requestId;
+    uploadForm.submit();
+    showStatus("Your application is being submitted. Please wait for confirmation.");
 
-    showStatus("Uploading your video. Please keep this page open...");
-
-    form.submit();
-
-    setTimeout(() => form.remove(), 10000);
-
-    clearTimeout(uploadTimeout);
-    uploadTimeout = setTimeout(() => {
-      if (currentRequestId === requestId) {
-        showStatus("No confirmation received yet. Check with the service owner before trying again.");
-        submitBtn.disabled = false;
+    setTimeout(()=>{
+      if(pendingRequestId===requestId) {
+        submitButton.disabled=false;
+        showStatus("No confirmation received yet. Please contact the service operator before trying again. Your access code may have been used if the upload reached the server.");
       }
-    }, 90000);
-  };
+    },120000);
 
-  reader.onerror = () => {
-    showStatus("Could not prepare your video. Please try again.");
-    submitBtn.disabled = false;
-    recordBtn.disabled = false;
-  };
-
-  reader.readAsDataURL(recordedBlob);
-}
-
-window.addEventListener("message", event => {
-  if (event.source !== document.getElementById("uploadFrame").contentWindow) {
-    return;
+  } catch(error) {
+    submitButton.disabled=false;
+    showStatus(error.message || "Something went wrong. Please try again.");
   }
+});
 
-  const data = event.data;
+window.addEventListener("message",(event)=>{
+  if(event.source!==document.getElementById("uploadFrame").contentWindow) return;
 
-  if (
-    !data ||
-    data.type !== "identity-upload-result" ||
-    data.requestId !== currentRequestId
-  ) {
-    return;
+  let result=event.data;
+  if(typeof result==="string") {
+    try { result=JSON.parse(result); } catch(e) { return; }
   }
+  if(!result || result.requestId!==pendingRequestId) return;
 
-  clearTimeout(uploadTimeout);
-  currentRequestId = null;
+  pendingRequestId=null;
+  submitButton.disabled=false;
 
-  showStatus(data.message);
-
-  if (data.success) {
-    submitBtn.disabled = true;
-    recordBtn.disabled = true;
-    document.getElementById("accessCode").disabled = true;
-    document.getElementById("consent").disabled = true;
+  if(result.success) {
+    showStatus(result.message || "Your application was submitted successfully.",true);
+    document.getElementById("applicantForm").reset();
+    recordedBlob=null;
+    video.removeAttribute("src");
+    video.srcObject=null;
+    video.style.display="none";
+    video.controls=false;
+    document.getElementById("photoPreview").style.display="none";
+    recordButton.textContent="Start 15-Second Recording";
+    recordButton.disabled=true;
+    recordStatus.textContent="Camera not started.";
   } else {
-    submitBtn.disabled = false;
-    recordBtn.disabled = false;
+    showStatus(result.message || "Submission failed. Please contact the service operator.");
   }
 });
 </script>
