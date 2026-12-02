@@ -19,9 +19,7 @@
   --success: #16834a;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -78,13 +76,8 @@ header p {
   gap: 15px;
 }
 
-.field {
-  margin-bottom: 16px;
-}
-
-.field.full {
-  grid-column: 1 / -1;
-}
+.field { margin-bottom: 16px; }
+.field.full { grid-column: 1 / -1; }
 
 label {
   display: block;
@@ -108,9 +101,7 @@ input:focus, select:focus {
   border-color: var(--primary);
 }
 
-input[type="file"] {
-  padding: 10px;
-}
+input[type="file"] { padding: 10px; }
 
 .help {
   color: var(--muted);
@@ -118,9 +109,7 @@ input[type="file"] {
   margin-top: 5px;
 }
 
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }
 
 .notice {
   background: #edf4fc;
@@ -236,17 +225,9 @@ footer {
 }
 
 @media(max-width: 560px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .card {
-    padding: 18px;
-  }
-
-  header h1 {
-    font-size: 21px;
-  }
+  .grid { grid-template-columns: 1fr; }
+  .card { padding: 18px; }
+  header h1 { font-size: 21px; }
 }
 </style>
 </head>
@@ -264,7 +245,6 @@ footer {
 
 <div class="card">
   <h2 class="section-title">Customer Access</h2>
-
   <div class="field">
     <label for="accessCode">Your Access Code *</label>
     <input id="accessCode" type="text" required
@@ -313,8 +293,7 @@ footer {
 
     <div class="field">
       <label for="dialCode">Phone Dial Code *</label>
-      <input id="dialCode" required placeholder="+234"
-        maxlength="8">
+      <input id="dialCode" required placeholder="+234" maxlength="8">
     </div>
 
     <div class="field full">
@@ -331,11 +310,23 @@ footer {
     <label for="destinationCountry">Destination Country *</label>
     <select id="destinationCountry" required>
       <option value="">Select destination country</option>
-      <option value="United Arab Emirates">United Arab Emirates</option>
+      <option value="Portugal">Portugal</option>
+      <option value="Spain">Spain</option>
+      <option value="France">France</option>
+      <option value="Italy">Italy</option>
+      <option value="Germany">Germany</option>
+      <option value="Bulgaria">Bulgaria</option>
+      <option value="Greece">Greece</option>
+      <option value="Latvia">Latvia</option>
+      <option value="United Kingdom">United Kingdom</option>
+      <option value="USA">USA</option>
+      <option value="Canada">Canada</option>
+      <option value="UAE">UAE</option>
       <option value="Pakistan">Pakistan</option>
       <option value="India">India</option>
       <option value="Mauritania">Mauritania</option>
       <option value="Angola">Angola</option>
+      <option value="Other">Other</option>
     </select>
   </div>
 
@@ -478,7 +469,6 @@ footer {
   Please do not submit documents through public or shared devices.
 </footer>
 
-<!-- Existing Apps Script endpoint -->
 <iframe name="uploadFrame" id="uploadFrame"
   style="display:none;"></iframe>
 
@@ -520,10 +510,6 @@ footer {
 <script>
 "use strict";
 
-/************************************************************
- * CONFIGURATION
- ************************************************************/
-
 const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 const RECORD_SECONDS = 15;
@@ -557,13 +543,8 @@ let uploadBlob = null;
 let uploadMimeType = "";
 let uploadedVideoURL = null;
 let recordingTimer = null;
-let recordingStoppedByTimer = false;
 let pendingRequestId = null;
 let responseTimeout = null;
-
-/************************************************************
- * GENERAL HELPERS
- ************************************************************/
 
 function showMessage(text, type) {
   messageBox.textContent = text;
@@ -595,12 +576,7 @@ function setOptions(select, options, placeholder) {
   select.disabled = options.length === 0;
 }
 
-/************************************************************
- * VISA TYPE AND CATEGORY DATA
- *
- * These are general intake options, not official immigration
- * classifications. Always confirm local provider requirements.
- ************************************************************/
+/* VISA TYPES AND GENERAL INTAKE CATEGORIES */
 
 const visaTypes = [
   "Tourist / Visit",
@@ -618,32 +594,27 @@ const visaCategories = {
     "Multiple Entry",
     "Long Stay"
   ],
-
   "Work / Employment": [
     "Employer-Sponsored Work",
     "Skilled Worker",
     "Temporary Work",
     "Other Work Category"
   ],
-
   "Study / Education": [
     "Student",
     "Research / Exchange",
     "Short-Term Study"
   ],
-
   "Family / Dependent": [
     "Family Visit",
     "Family Reunification",
     "Dependent"
   ],
-
   "Business": [
     "Business Visit",
     "Investor",
     "Business Establishment"
   ],
-
   "Transit": [
     "Airport Transit",
     "Transit Visa"
@@ -651,32 +622,16 @@ const visaCategories = {
 };
 
 destinationCountry.addEventListener("change", function() {
-  setOptions(
-    visaType,
-    visaTypes,
-    "Select visa type"
-  );
-
-  setOptions(
-    visaCategory,
-    [],
-    "Select visa type first"
-  );
+  setOptions(visaType, visaTypes, "Select visa type");
+  setOptions(visaCategory, [], "Select visa type first");
 });
 
 visaType.addEventListener("change", function() {
   const categories = visaCategories[visaType.value] || [];
-
-  setOptions(
-    visaCategory,
-    categories,
-    "Select visa category"
-  );
+  setOptions(visaCategory, categories, "Select visa category");
 });
 
-/************************************************************
- * PASSPORT PHOTO PREVIEW
- ************************************************************/
+/* PASSPORT PHOTO PREVIEW */
 
 const passportPhotoInput = document.getElementById("passportPhoto");
 const photoPreview = document.getElementById("photoPreview");
@@ -706,9 +661,7 @@ passportPhotoInput.addEventListener("change", function() {
   photoPreview.classList.remove("hidden");
 });
 
-/************************************************************
- * VIDEO SUBMISSION METHOD
- ************************************************************/
+/* VIDEO SUBMISSION METHOD */
 
 videoMethod.addEventListener("change", function() {
   stopCamera();
@@ -735,9 +688,7 @@ videoMethod.addEventListener("change", function() {
   }
 });
 
-/************************************************************
- * CAMERA
- ************************************************************/
+/* CAMERA */
 
 function getSupportedVideoMimeType() {
   if (!window.MediaRecorder) return "";
@@ -771,9 +722,7 @@ async function openCamera() {
 
   try {
     cameraStream = await navigator.mediaDevices.getUserMedia({
-      video: {
-        facingMode: "user"
-      },
+      video: { facingMode: "user" },
       audio: false
     });
 
@@ -797,8 +746,7 @@ function stopCamera() {
     recordingTimer = null;
   }
 
-  if (mediaRecorder &&
-      mediaRecorder.state !== "inactive") {
+  if (mediaRecorder && mediaRecorder.state !== "inactive") {
     try {
       mediaRecorder.stop();
     } catch (error) {}
@@ -808,7 +756,6 @@ function stopCamera() {
     cameraStream.getTracks().forEach(function(track) {
       track.stop();
     });
-
     cameraStream = null;
   }
 
@@ -819,9 +766,7 @@ function stopCamera() {
 cameraButton.addEventListener("click", openCamera);
 stopCameraButton.addEventListener("click", stopCamera);
 
-/************************************************************
- * RECORD 15-SECOND VIDEO
- ************************************************************/
+/* RECORD 15-SECOND VIDEO */
 
 recordButton.addEventListener("click", function() {
   if (!cameraStream) {
@@ -842,7 +787,6 @@ recordButton.addEventListener("click", function() {
   try {
     recordedChunks = [];
     recordedBlob = null;
-    recordingStoppedByTimer = false;
 
     mediaRecorder = new MediaRecorder(cameraStream, {
       mimeType: mimeType
@@ -863,16 +807,14 @@ recordButton.addEventListener("click", function() {
 
       if (recordedBlob.size > MAX_VIDEO_BYTES) {
         recordedBlob = null;
-
         recordStatus.textContent =
           "Recording is larger than 20 MB. Please record a shorter or lower-resolution video.";
-
         document.getElementById("videoReady").textContent = "";
+        recordButton.disabled = false;
         return;
       }
 
       recordStatus.textContent = "Recording completed.";
-
       document.getElementById("videoReady").textContent =
         "Your recorded video is ready for submission.";
 
@@ -885,12 +827,11 @@ recordButton.addEventListener("click", function() {
     recordStatus.textContent = "Recording... Please look at the camera.";
 
     recordingTimer = setTimeout(function() {
-      if (mediaRecorder &&
-          mediaRecorder.state === "recording") {
-        recordingStoppedByTimer = true;
+      if (mediaRecorder && mediaRecorder.state === "recording") {
         mediaRecorder.stop();
         recordStatus.textContent = "15-second recording completed.";
       }
+      recordingTimer = null;
     }, RECORD_SECONDS * 1000);
 
   } catch (error) {
@@ -898,9 +839,7 @@ recordButton.addEventListener("click", function() {
   }
 });
 
-/************************************************************
- * EXISTING VIDEO UPLOAD
- ************************************************************/
+/* EXISTING VIDEO UPLOAD */
 
 const videoFileInput = document.getElementById("videoFile");
 
@@ -953,9 +892,7 @@ videoFileInput.addEventListener("change", function() {
     "Your uploaded video is ready for submission.";
 });
 
-/************************************************************
- * FILE TO BASE64
- ************************************************************/
+/* FILE TO BASE64 */
 
 function fileToBase64(file) {
   return new Promise(function(resolve, reject) {
@@ -981,9 +918,7 @@ function fileToBase64(file) {
   });
 }
 
-/************************************************************
- * FORM SUBMISSION
- ************************************************************/
+/* FORM SUBMISSION */
 
 function setHiddenValue(name, value) {
   document.querySelector(
@@ -1005,6 +940,7 @@ form.addEventListener("submit", async function(event) {
 
   if (!accessCode) {
     showMessage("Please enter your customer access code.", "error");
+    document.getElementById("accessCode").focus();
     return;
   }
 
@@ -1124,9 +1060,7 @@ form.addEventListener("submit", async function(event) {
   }
 });
 
-/************************************************************
- * RECEIVE APPS SCRIPT RESPONSE
- ************************************************************/
+/* RECEIVE APPS SCRIPT RESPONSE */
 
 window.addEventListener("message", function(event) {
   const result = event.data;
@@ -1183,9 +1117,7 @@ window.addEventListener("message", function(event) {
   }
 });
 
-/************************************************************
- * CLEAN UP CAMERA WHEN LEAVING PAGE
- ************************************************************/
+/* CLEAN UP CAMERA WHEN LEAVING PAGE */
 
 window.addEventListener("beforeunload", function() {
   stopCamera();
